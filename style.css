@@ -1,0 +1,256 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND */
+/* body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background: linear-gradient(135deg, #eef2f7, #dbeafe);
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #1e293b;
+} */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background: linear-gradient(135deg, #eef2f7, #dbeafe);
+
+    min-height: 100vh; /* umesto height */
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+
+    color: #1e293b;
+}
+/* CARD */
+.container {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    width: 500px;      /* šire */
+    max-width: 95%;    /* da bude responsive */
+    text-align: center;
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #1a3f6c;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+
+    background: #e5e7eb; /* svetlo siva */
+    color: #0f172a; /* taman tekst */
+
+    border: 1px solid #cbd5f5;
+    outline: none;
+}
+
+input::placeholder {
+    color: #64748b; /* sivi placeholder */
+}
+
+input:focus {
+    border-color: #3b82f6;
+    background: #f1f5f9; /* još svetlije kad klikneš */
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* RESULT */
+#result {
+    margin-top: 25px;
+    text-align: left;
+
+    background: #f1f5f9; /* svetlo siva */
+    padding: 20px;
+
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+/* HIGHLIGHT */
+b {
+    color: #60a5fa;
+}
+
+.gear-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.gear {
+    flex: 1;
+    margin: 5px;
+
+    background: #e0f2fe;
+    color: #0369a1;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    text-align: center;
+    font-weight: 600;
+
+    border: 1px solid #bae6fd;
+}
+
+.gear span {
+    display: block;
+
+    font-size: 22px;      /* VEĆI BROJEVI */
+    font-weight: 700;     /* BOLD */
+
+    color: #0f172a;       /* taman za kontrast */
+    margin-top: 5px;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.result-table th {
+    background: #3b82f6;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.result-table td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.result-table tr:hover {
+    background: #e0f2fe;
+}
+
+.result-table td:first-child {
+    color: #3b82f6;        /* plava */
+    font-weight: 600;
+    background: #eff6ff;   /* svetlo plava pozadina */
+    border-radius: 6px;
+}
+
+.result-table th:first-child {
+    background: #2563eb;   /* tamnija plava za header */
+}
+
+#result {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.result-table thead {
+    position: sticky;
+    top: 0;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+
+    body {
+        align-items: center; /* NE center */
+        padding-top: 30px;       /* malo razmaka od gore */
+    }
+
+
+    .container {
+        width: 100%;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    input {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    /* 🔥 GEARS u 2x2 grid */
+    .gear-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .gear {
+        margin: 0;
+        padding: 10px;
+    }
+
+    .gear span {
+        font-size: 20px;
+    }
+
+    /* RESULT box */
+    #result {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    /* tabela scroll horizontalno */
+    .result-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .result-table th,
+    .result-table td {
+        font-size: 13px;
+        padding: 6px;
+    }
+}
